@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herfy OS — Pitch Deck 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#D4AF37;--gold-light:#F0D878;--gold-dark:#A0842A;
+--red:#8B1538;--red-dark:#5E0E26;
+--bg:#0A0A0F;--bg2:#0F0F1A;--card:#161622;--card-hover:#1E1E2E;
+--text:#FFFFFF;--text2:#A0A0B0;--muted:#6B6B7B;--border:#2A2A3A;
+--green:#22c55e;--blue:#3b82f6;--purple:#a855f7;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Kufi Arabic',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+.gold-text{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800}
+.green-text{background:linear-gradient(135deg,#22c55e,#16a34a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800}
+.blue-text{background:linear-gradient(135deg,#3b82f6,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800}
+.purple-text{background:linear-gradient(135deg,#a855f7,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;transition:.5s}
+nav.scrolled{background:rgba(10,10,15,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .logo{display:flex;align-items:center;gap:12px}
+nav .logo-box{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+nav .logo-text{font-size:13px;font-weight:700}
+nav .logo-sub{font-size:10px;color:var(--muted)}
+nav .links{display:flex;gap:4px}
+nav .links a{padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;color:var(--text2);text-decoration:none;transition:.3s}
+nav .links a:hover,nav .links a.active{color:var(--gold);background:rgba(212,175,55,.1)}
+
+.mobile-toggle{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:8px}
+.mobile-toggle span{width:24px;height:2px;background:var(--gold);transition:.3s}
+
+.section{width:100%;padding:80px 24px}
+.container{max-width:1200px;margin:0 auto}
+.section-title{font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.2;margin-bottom:16px}
+.section-subtitle{font-size:clamp(14px,2vw,20px);color:var(--text2);max-width:700px;line-height:1.8;margin-bottom:40px}
+.tag{display:inline-block;padding:6px 18px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(212,175,55,.12);color:var(--gold);border:1px solid rgba(212,175,55,.25);margin-bottom:20px}
+.gradient-line{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:100px}
+.hero .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.06;pointer-events:none}
+.hero .orb-1{width:300px;height:300px;background:var(--gold);top:10%;left:5%;animation:float 8s ease-in-out infinite}
+.hero .orb-2{width:350px;height:350px;background:var(--red);bottom:10%;right:5%;animation:float 8s ease-in-out infinite 4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+.hero h1{font-size:clamp(48px,10vw,96px);font-weight:900;line-height:1.1;margin-bottom:16px}
+.hero p{font-size:clamp(16px,2.5vw,24px);color:var(--text2);max-width:800px;margin:0 auto 40px;line-height:1.8}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:900px;margin:0 auto 40px}
+.hero-stat .num{font-size:clamp(28px,4vw,48px);font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat .label{font-size:12px;color:var(--text2);margin-top:4px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--bg);border:none;border-radius:12px;padding:16px 40px;font-size:16px;font-weight:700;cursor:pointer;transition:.3s;font-family:inherit;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(212,175,55,.3)}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:768px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(2,1fr)}nav .links{display:none}}
+
+/* CARDS */
+.card{background:linear-gradient(145deg,var(--card) 0%,var(--bg2) 100%);border:1px solid var(--border);border-radius:20px;padding:28px;transition:.3s}
+.card:hover{border-color:rgba(212,175,55,.25);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.card-red{background:linear-gradient(135deg,rgba(139,21,56,.2) 0%,rgba(139,21,56,.05) 100%);border-color:rgba(139,21,56,.3)}
+.card-red:hover{border-color:rgba(139,21,56,.5);box-shadow:0 20px 40px rgba(139,21,56,.15)}
+.card-gold{background:linear-gradient(135deg,rgba(212,175,55,.12) 0%,rgba(212,175,55,.05) 100%);border-color:rgba(212,175,55,.2)}
+.card-gold:hover{border-color:rgba(212,175,55,.4);box-shadow:0 20px 40px rgba(212,175,55,.1)}
+.card-green{background:linear-gradient(135deg,rgba(34,197,94,.1) 0%,rgba(34,197,94,.04) 100%);border-color:rgba(34,197,94,.2);border-left:4px solid var(--green)}
+.card-green:hover{border-color:rgba(34,197,94,.4)}
+.card-blue{background:linear-gradient(135deg,rgba(59,130,246,.1) 0%,rgba(59,130,246,.04) 100%);border-color:rgba(59,130,246,.2);border-left:4px solid var(--blue)}
+.card-blue:hover{border-color:rgba(59,130,246,.4)}
+.card-purple{background:linear-gradient(135deg,rgba(168,85,247,.1) 0%,rgba(168,85,247,.04) 100%);border-color:rgba(168,85,247,.2);border-left:4px solid var(--purple)}
+.card-purple:hover{border-color:rgba(168,85,247,.4)}
+
+.stat-num{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1}
+.stat-label{font-size:13px;color:var(--text2);margin-top:6px}
+
+/* TABLE */
+.comparison-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+.comparison-table th{background:var(--card);color:var(--gold);padding:14px;text-align:right;font-size:12px;font-weight:700;border-bottom:2px solid var(--gold-dark);white-space:nowrap}
+.comparison-table td{padding:14px;border-bottom:1px solid var(--border);color:var(--text2);white-space:nowrap}
+.comparison-table tr:hover td{background:rgba(212,175,55,.04)}
+.comparison-table .highlight{background:linear-gradient(90deg,rgba(212,175,55,.08),transparent)}
+.table-wrap{overflow-x:auto}
+
+/* KILLER FEATURES */
+.killer-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px}
+.impact-box{padding:16px;border-radius:12px;margin-top:14px;font-size:13px;line-height:1.8}
+.impact-box-gold{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2)}
+.impact-box-green{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2)}
+.impact-box-blue{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2)}
+.impact-box-purple{background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2)}
+
+/* GTM TIMELINE */
+.timeline{display:flex;gap:20px;position:relative}
+.timeline::before{content:'';position:absolute;top:24px;right:24px;left:24px;height:2px;background:var(--border)}
+.phase{flex:1;position:relative;z-index:2}
+.phase-badge{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--bg);box-shadow:0 4px 16px rgba(212,175,55,.3)}
+.phase h4{font-size:15px;margin-bottom:8px}
+.phase ul{list-style:none;font-size:12px;color:var(--text2);line-height:2}
+.phase ul li::before{content:'✓ ';color:var(--green);font-weight:700}
+
+/* FINANCIAL CHARTS */
+.chart-box{display:flex;align-items:flex-end;justify-content:center;gap:16px;padding:24px;background:var(--card);border-radius:16px;border:1px solid var(--border);height:280px}
+.chart-bar{flex:1;max-width:80px;border-radius:8px 8px 0 0;transition:height 1s ease;position:relative;min-height:20px}
+.chart-bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--gold);white-space:nowrap}
+.chart-bar-rev{background:linear-gradient(180deg,var(--gold),var(--gold-dark))}
+.chart-bar-profit{background:linear-gradient(180deg,#22c55e,#16a34a)}
+.bar-legend{display:flex;justify-content:center;gap:24px;margin-top:12px;font-size:12px;color:var(--text2)}
+.bar-legend span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px}
+
+/* PROGRESS */
+.progress-row{margin-bottom:16px}
+.progress-row .label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.progress-bar{width:100%;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width 1.5s ease}
+
+/* CTA */
+.cta-box{padding:48px;border-radius:28px;text-align:center;background:linear-gradient(145deg,rgba(212,175,55,.12) 0%,rgba(139,21,56,.06) 100%);border:1px solid var(--gold-dark)}
+
+/* FOOTER */
+.footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:12px}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="navbar">
+  <div class="logo">
+    <div class="logo-box">🍔</div>
+    <div><div class="logo-text gold-text">Herfy OS</div><div class="logo-sub">Kitchen-as-a-Service</div></div>
+  </div>
+  <div class="links" id="nav-links">
+    <a href="#problem">المشكلة</a>
+    <a href="#solution">الحل</a>
+    <a href="#market">السوق</a>
+    <a href="#model">النموذج</a>
+    <a href="#moat">الميزة</a>
+    <a href="#killers">المميزات</a>
+    <a href="#competitors">المنافسون</a>
+    <a href="#gtm">الدخول</a>
+    <a href="#financials">المالية</a>
+    <a href="#cta">الاستثمار</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero section" id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="container" style="position:relative;z-index:10">
+    <div class="reveal">
+      <span class="tag">طوق النجاة المالي — 2025</span>
+    </div>
+    <h1 class="reveal">
+      <span class="gold-text">هرفي</span><br>OS
+    </h1>
+    <div class="reveal" style="width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 32px"></div>
+    <p class="reveal">
+      لن نبيع لك تطبيقاً — نبيعك <span class="gold-text">طوق نجاة مالي</span> يُنقذ ميزانية هرفي أمام مجلس الإدارة.<br>
+      تحوّل من نموذج مطاعم تقليدي متهاوي إلى منصة <span class="gold-text">Kitchen-as-a-Service</span> و <span class="gold-text">Supply Chain SaaS</span> رائدة
+    </p>
+    <div class="hero-stats reveal">
+      <div class="hero-stat"><div class="num">14B+</div><div class="label">ريال حجم سوق المطاعم</div></div>
+      <div class="hero-stat"><div class="num">3,500+</div><div class="label">مطعم سحابي في السعودية</div></div>
+      <div class="hero-stat"><div class="num">40%</div><div class="label">نمو سنوي للمطاعم السحابية</div></div>
+      <div class="hero-stat"><div class="num">0</div><div class="label">منافس مباشر تقني</div></div>
+    </div>
+    <div class="reveal">
+      <a href="#problem" class="btn-gold">اكتشف طوق النجاة ↓</a>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ PROBLEM ═══════════ -->
+<section class="section" id="problem" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal">
+      <span style="color:var(--red);font-size:13px;font-weight:700;display:block;margin-bottom:8px">01 — المشكلة</span>
+      <h2 class="section-title">هيكل تكاليف متهالك</h2>
+      <p class="section-subtitle">هرفي تواجه تحديات استراتيجية عميقة: تراجع المبيعات، تآكل هوامش الربح، ونموذج تشغيلي تقليدي يُرهق الشركة بكلفة فروع عالية</p>
+    </div>
+    <div class="grid-4">
+      <div class="reveal card card-red" style="transition-delay:.1s">
+        <div style="font-size:32px;margin-bottom:12px">📉</div>
+        <div class="stat-num" style="color:var(--red);font-size:42px">-23%</div>
+        <h3 style="font-size:16px;margin:8px 0">تراجع الأرباح</h3>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">تراجع صافي الأرباح التشغيلية خلال السنوات الثلاث الأخيرة بفعل ارتفاع تكاليف التشغيل</p>
+      </div>
+      <div class="reveal card card-red" style="transition-delay:.2s">
+        <div style="font-size:32px;margin-bottom:12px">🏪</div>
+        <div class="stat-num" style="color:var(--red);font-size:42px">68%</div>
+        <h3 style="font-size:16px;margin:8px 0">كلفة الفروع</h3>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">نسبة الإيجارات والرواتب من إجمالي التكاليف — هيكل ثقيل لا يتناسب مع تقلبات السوق</p>
+      </div>
+      <div class="reveal card card-red" style="transition-delay:.3s">
+        <div style="font-size:32px;margin-bottom:12px">⚔️</div>
+        <div class="stat-num" style="color:var(--red);font-size:42px">120+</div>
+        <h3 style="font-size:16px;margin:8px 0">منافس شرس</h3>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">سلاسل وجبات سريعة عالمية ومحلية تتنافس بشراسة مع دخول لاعبين رقميين</p>
+      </div>
+      <div class="reveal card card-red" style="transition-delay:.4s">
+        <div style="font-size:32px;margin-bottom:12px">💸</div>
+        <div class="stat-num" style="color:var(--red);font-size:42px">15%</div>
+        <h3 style="font-size:16px;margin:8px 0">هامش ربح ضئيل</h3>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">متوسط هامش الربح مقارنة بـ 25-30% للمطاعم السحابية التي تتجنب كلفة الفروع</p>
+      </div>
+    </div>
+    <div class="reveal card card-red" style="margin-top:24px;text-align:center">
+      <p style="font-size:17px;line-height:1.8"><span style="color:var(--red);font-weight:700">الخلاصة:</span> نموذج المطاعم التقليدي لم يعد مستداماً. <span class="gold-text">الأصول الحقيقية لهرفي ليست الفروع — بل المصانع والمخابز وشبكة التوريد.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ SOLUTION ═══════════ -->
+<section class="section" id="solution">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">02 — الحل الجذري</span>
+      <h2 class="section-title">Herfy OS</h2>
+      <p class="section-subtitle">منصة SaaS متكاملة تُحوّل مصانع هرفي ومخابزها إلى بنية تحتية غذائية للمطاعم السحابية — لحوم، مخبوزات، وتوصيل ذكي</p>
+    </div>
+    <div class="grid-3">
+      <div class="reveal card card-gold" style="transition-delay:.1s"><div style="font-size:32px;margin-bottom:12px">🧠</div><h3 style="font-size:16px;margin-bottom:8px">إدارة المخزون الذكية</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">تتبع لحظي للمخزون عبر AI — إعادة طلب تلقائية، توقعات الطلب، وصفر هدر</p></div>
+      <div class="reveal card card-gold" style="transition-delay:.2s"><div style="font-size:32px;margin-bottom:12px">🏷️</div><h3 style="font-size:16px;margin-bottom:8px">توريد علامة بيضاء</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">لحوم هرفي بمعايير الجودة المعتمدة ومخبوزات طازجة مُغلفة بعلامة العميل التجارية</p></div>
+      <div class="reveal card card-gold" style="transition-delay:.3s"><div style="font-size:32px;margin-bottom:12px">🚚</div><h3 style="font-size:16px;margin-bottom:8px">توصيل لوجستي مُبرمج</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">شبكة توصيل مُحسّنة تربط مصانع هرفي بمطاعم العملاء — جدولة ذكية وتتبع حراري</p></div>
+      <div class="reveal card card-gold" style="transition-delay:.1s"><div style="font-size:32px;margin-bottom:12px">📊</div><h3 style="font-size:16px;margin-bottom:8px">تحليلات متقدمة</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">لوحة بيانات تحلل سلوك الطلب، تكاليف المكونات، وهوامش الربح لكل عملاء B2B</p></div>
+      <div class="reveal card card-gold" style="transition-delay:.2s"><div style="font-size:32px;margin-bottom:12px">⚡</div><h3 style="font-size:16px;margin-bottom:8px">تكامل API فوري</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">ربط مباشر مع أنظمة POS ومزودي توصيل الطلبات — تفعيل في 48 ساعة</p></div>
+      <div class="reveal card card-gold" style="transition-delay:.3s"><div style="font-size:32px;margin-bottom:12px">🛡️</div><h3 style="font-size:16px;margin-bottom:8px">ضمان الجودة والامتثال</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">شهادات HACCP وISO 22000 مُدمجة — تتبع كامل من المصنع إلى المطبخ</p></div>
+    </div>
+    <div class="reveal card" style="margin-top:24px">
+      <h3 style="text-align:center;margin-bottom:20px" class="gold-text">رحلة العميل في Herfy OS</h3>
+      <div class="grid-5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;text-align:center">
+        <div><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg);margin:0 auto 12px">1</div><p style="font-size:12px;color:var(--text2)">المطعم يشترك ويختار منتجاته</p></div>
+        <div><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg);margin:0 auto 12px">2</div><p style="font-size:12px;color:var(--text2)">الذكاء الاصطناعي يُحدد الجدلة</p></div>
+        <div><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg);margin:0 auto 12px">3</div><p style="font-size:12px;color:var(--text2)">المنتجات تُحضّر بجودة مُعتمدة</p></div>
+        <div><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg);margin:0 auto 12px">4</div><p style="font-size:12px;color:var(--text2)">التوصيل ينقل الطلبات في وقتها</p></div>
+        <div><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg);margin:0 auto 12px">5</div><p style="font-size:12px;color:var(--text2)">تتبع كامل لكل عملية</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ MARKET ═══════════ -->
+<section class="section" id="market" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">03 — حجم السوق</span>
+      <h2 class="section-title">سوق ضخم بلا منافس تقني</h2>
+      <p class="section-subtitle">قطاع المطاعم السحابية في السعودية ينمو بمعدل 40% سنوياً — ولا يوجد مورد تقني متخصص يخدم هذا السوق</p>
+    </div>
+    <div class="grid-3">
+      <div class="reveal card" style="text-align:center;transition-delay:.1s">
+        <div class="stat-num gold-text" style="font-size:42px">14B ريال</div>
+        <h3 style="font-size:16px;margin:8px 0">TAM — إجمالي السوق</h3>
+        <p style="font-size:13px;color:var(--text2)">حجم سوق خدمات المطاعم في السعودية 2025</p>
+      </div>
+      <div class="reveal card" style="text-align:center;transition-delay:.2s">
+        <div class="stat-num gold-text" style="font-size:42px">2.8B ريال</div>
+        <h3 style="font-size:16px;margin:8px 0">SAM — السوق المخدوم</h3>
+        <p style="font-size:13px;color:var(--text2)">سوق توريد المكونات B2B في الرياض وجدة والدمام</p>
+      </div>
+      <div class="reveal card" style="text-align:center;transition-delay:.3s">
+        <div class="stat-num gold-text" style="font-size:42px">280M ريال</div>
+        <h3 style="font-size:16px;margin:8px 0">SOM — الحصة المستهدفة</h3>
+        <p style="font-size:13px;color:var(--text2)">هدف 5 سنوات (10% من SAM)</p>
+      </div>
+    </div>
+    <div class="grid-4" style="margin-top:20px">
+      <div class="reveal card" style="display:flex;align-items:center;gap:12px;transition-delay:.1s"><div style="font-size:24px">🍽️</div><div><div style="font-size:20px;font-weight:700">3,500+</div><div style="font-size:12px;color:var(--text2)">مطعم سحابي</div></div></div>
+      <div class="reveal card" style="display:flex;align-items:center;gap:12px;transition-delay:.2s"><div style="font-size:24px">🏪</div><div><div style="font-size:20px;font-weight:700">8,000+</div><div style="font-size:12px;color:var(--text2)">مطعم ومقهى مستقل</div></div></div>
+      <div class="reveal card" style="display:flex;align-items:center;gap:12px;transition-delay:.3s"><div style="font-size:24px">📈</div><div><div style="font-size:20px;font-weight:700">40%</div><div style="font-size:12px;color:var(--text2)">نمو سنوي مركب</div></div></div>
+      <div class="reveal card" style="display:flex;align-items:center;gap:12px;transition-delay:.4s"><div style="font-size:24px">📱</div><div><div style="font-size:20px;font-weight:700">15%</div><div style="font-size:12px;color:var(--text2)">نسبة التحول الرقمي</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ BUSINESS MODEL ═══════════ -->
+<section class="section" id="model">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">04 — نموذج العمل</span>
+      <h2 class="section-title">إيرادات متكررة ومتنوعة</h2>
+      <p class="section-subtitle">ثلاثة مصادر دخل متكاملة تضمن استدامة الإيرادات — مع هامش ربح أعلى من نموذج المطاعم التقليدي</p>
+    </div>
+    <div class="grid-3">
+      <div class="reveal card" style="position:relative;overflow:hidden;transition-delay:.1s">
+        <div style="position:absolute;top:12px;left:12px;font-size:56px;font-weight:800;opacity:.06" class="gold-text">30%</div>
+        <div style="font-size:32px;margin-bottom:12px">💻</div>
+        <h3 style="font-size:17px;margin-bottom:8px">اشتراك SaaS شهري</h3>
+        <div class="gold-text" style="font-size:18px;font-weight:700;margin-bottom:10px">1,500 — 8,000 ريال/شهر</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">باقات Basic / Pro / Enterprise — إيراد متكرر شهري (MRR)</p>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">30% من الإيرادات</div>
+      </div>
+      <div class="reveal card" style="position:relative;overflow:hidden;transition-delay:.2s">
+        <div style="position:absolute;top:12px;left:12px;font-size:56px;font-weight:800;opacity:.06" class="gold-text">55%</div>
+        <div style="font-size:32px;margin-bottom:12px">📦</div>
+        <h3 style="font-size:17px;margin-bottom:8px">هوامش توريد الجملة</h3>
+        <div class="gold-text" style="font-size:18px;font-weight:700;margin-bottom:10px">18% — 35% هامش ربح</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">اللحوم المُصنعة والمخبوزات — العميل يشتري بسعر الجملة</p>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">55% من الإيرادات</div>
+      </div>
+      <div class="reveal card" style="position:relative;overflow:hidden;transition-delay:.3s">
+        <div style="position:absolute;top:12px;left:12px;font-size:56px;font-weight:800;opacity:.06" class="gold-text">15%</div>
+        <div style="font-size:32px;margin-bottom:12px">🚚</div>
+        <h3 style="font-size:17px;margin-bottom:8px">التوصيل اللوجستي</h3>
+        <div class="gold-text" style="font-size:18px;font-weight:700;margin-bottom:10px">2% — 5% من الطلب</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">رسوم توصيل مُحسّنة حسب المسافة والكمية</p>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">15% من الإيرادات</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ MOAT ═══════════ -->
+<section class="section" id="moat" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">05 — الميزة التنافسية</span>
+      <h2 class="section-title">لماذا هرفي وحدها تستطيع؟</h2>
+      <p class="section-subtitle">40 عاماً من الخبرة + بنية تحتية قائمة + ثقة السوق = جدار حماية لا يمكن تكراره</p>
+    </div>
+    <div class="grid-2">
+      <div class="reveal card card-gold" style="display:flex;gap:16px;transition-delay:.1s"><div style="font-size:28px;flex-shrink:0">🏭</div><div><h3 style="font-size:16px;margin-bottom:6px">بنية تحتية جاهزة</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">مصانع ومخابز وشبكة توزيع قائمة — لا حاجة لاستثمار CAPEX ضخم</p></div></div>
+      <div class="reveal card card-gold" style="display:flex;gap:16px;transition-delay:.2s"><div style="font-size:28px;flex-shrink:0">🛡️</div><div><h3 style="font-size:16px;margin-bottom:6px">تاريخ الجودة المعتمد</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">شهادات HACCP وISO 22000 وثقة 40 عاماً في السوق السعودي</p></div></div>
+      <div class="reveal card card-gold" style="display:flex;gap:16px;transition-delay:.1s"><div style="font-size:28px;flex-shrink:0">📍</div><div><h3 style="font-size:16px;margin-bottom:6px">انتشار جغرافي استراتيجي</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">مصانع في الرياض وجدة والدمام تغطي 85% من سوق المطاعم السحابية</p></div></div>
+      <div class="reveal card card-gold" style="display:flex;gap:16px;transition-delay:.2s"><div style="font-size:28px;flex-shrink:0">🇸🇦</div><div><h3 style="font-size:16px;margin-bottom:6px">علامة تجارية وطنية</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">وعي العلامة يتجاوز 90% — التحول لـ B2B يحافظ على القيمة ويضيف مصدراً جديداً</p></div></div>
+      <div class="reveal card card-gold" style="display:flex;gap:16px;transition-delay:.1s"><div style="font-size:28px;flex-shrink:0">💰</div><div><h3 style="font-size:16px;margin-bottom:6px">تكلفة استحواذ منخفضة</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">العملاء يعرفون هرفي — CAC أقل بـ 60% من منافس جديد</p></div></div>
+      <div class="reveal card card-gold" style="display:flex;gap:16px;transition-delay:.2s"><div style="font-size:28px;flex-shrink:0">🚀</div><div><h3 style="font-size:16px;margin-bottom:6px">سرعة التنفيذ غير مسبوقة</h3><p style="font-size:13px;color:var(--text2);line-height:1.7">منصة Herfy OS تُطلق في 6 أشهر — المنافس يحتاج 2-3 سنوات</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ KILLER FEATURES ═══════════ -->
+<section class="section" id="killers">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">06 — المميزات الحاسمة</span>
+      <h2 class="section-title">أسلحة سرية تُغيّر قواعد اللعبة</h2>
+      <p class="section-subtitle">هذه ليست ميزات عادية — أسلحة تسويقية قاتلة تجعل كل مطعم يترك مورّديه ويأتي لـ Herfy OS</p>
+    </div>
+    <div class="grid-2">
+      <div class="reveal card card-gold" style="transition-delay:.1s">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div class="killer-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--bg)">💳</div>
+          <div><span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(212,175,55,.15);color:var(--gold);border:1px solid rgba(212,175,55,.3);margin-bottom:4px">ميزة تمويلية قاتلة</span><h3 class="gold-text" style="font-size:18px">اشترِ الآن، ادفع لاحقاً</h3><p style="font-size:11px;color:var(--muted)">B2B Buy Now, Pay Later</p></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.8">المطاعم السحابية الناشئة تعاني من السيولة. المنصة تتيح: <span class="gold-text" style="font-weight:700">"اشترِ مخزونك من لحوم ومخبوزات هرفي الآن، وادفع لاحقاً بعد أن تبيع عبر هنقرستيشن وجاهز"</span></p>
+        <div class="impact-box impact-box-gold"><strong>الأثر:</strong> ستجعل المطاعم تترك كل الموردين وتأتي لمنصتك لأنك لا تبيعهم طعاماً فقط — بل <span class="gold-text" style="font-weight:700">تمولهم وتُسهّل عليهم الدفع!</span></div>
+      </div>
+      <div class="reveal card card-green" style="transition-delay:.2s">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div class="killer-icon" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff">🧠</div>
+          <div><span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3);margin-bottom:4px">ذكاء اصطناعي تنبؤي</span><h3 class="green-text" style="font-size:18px">محرك "صفر هدر"</h3><p style="font-size:11px;color:var(--muted)">Zero-Waste Predictive AI</p></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.8">المحرك الذكي يقرأ <span style="color:#22c55e;font-weight:700">حالة الطقس، الرواتب، الفعاليات</span> في كل مدينة ويتوقع بدقة كم برجر سيُباع غداً، ويرسل الكمية المطلوبة بالضبط.</p>
+        <div class="impact-box impact-box-green"><strong>الأثر:</strong> تقليل تكاليف الهدر من <span style="color:#22c55e;font-weight:700">15% إلى 0%</span> — ميزة تسويقية جبارة تجعل كل مطعم يشترك في Herfy OS</div>
+      </div>
+      <div class="reveal card card-blue" style="transition-delay:.3s">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div class="killer-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff">🗄️</div>
+          <div><span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(59,130,246,.15);color:#3b82f6;border:1px solid rgba(59,130,246,.3);margin-bottom:4px">ثروة بياناتية</span><h3 class="blue-text" style="font-size:18px">تسييل البيانات</h3><p style="font-size:11px;color:var(--muted)">Data Monetization</p></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.8">المنصة تُورد لمئات المطاعم — هرفي ستعرف <span style="color:#3b82f6;font-weight:700">ماذا يأكل الناس، متى، في أي أحياء، وبأي نكهات!</span> بيانات Big Data تُباع كتقارير.</p>
+        <div class="impact-box impact-box-blue"><strong>الأثر:</strong> بيانات تُباع لـ <span style="color:#3b82f6;font-weight:700">المراعي، نادك، وشركات الأغذية</span> — مصدر إيراد جديد بهامش 80%+</div>
+      </div>
+      <div class="reveal card card-purple" style="transition-delay:.4s">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div class="killer-icon" style="background:linear-gradient(135deg,#a855f7,#9333ea);color:#fff">🏪</div>
+          <div><span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(168,85,247,.15);color:#a855f7;border:1px solid rgba(168,85,247,.3);margin-bottom:4px">توسع بدون فروع</span><h3 class="purple-text" style="font-size:18px">الامتياز السحابي المتنقل</h3><p style="font-size:11px;color:var(--muted)">Ghost Franchising</p></div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.8">السماح لأي مستثمر صغير بفتح <span style="color:#a855f7;font-weight:700">"مطبخ هرفي سحابي"</span> في المدن الصغيرة — توفر له المنصة كل شيء: المكونات، الوصفات، التسويق.</p>
+        <div class="impact-box impact-box-purple"><strong>الأثر:</strong> توسّع هرفي لـ <span style="color:#a855f7;font-weight:700">كل المدن السعودية</span> بدون استثمار في فروع تقليدية — كل مطبخ سحابي = عميل B2B مربح</div>
+      </div>
+    </div>
+    <div class="reveal card" style="margin-top:24px;background:linear-gradient(90deg,rgba(212,175,55,.12),rgba(139,21,56,.04));border-color:rgba(212,175,55,.25)">
+      <p style="font-size:17px;text-align:center;line-height:1.8"><span class="gold-text" style="font-weight:700">معادلة القوة:</span> المطعم لا يأتي لـ Herfy OS لأنها "منصة تقنية" — <span class="gold-text" style="font-weight:700">يأتي لأنها تُموّله، تُقلّل هدره، وتُوسّع أرباحه بدون مخاطرة.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ COMPETITORS ═══════════ -->
+<section class="section" id="competitors" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">07 — تحليل المنافسين</span>
+      <h2 class="section-title">لا منافس مباشر في الساحة</h2>
+      <p class="section-subtitle">موردو الأغذية يفتقرون للتقنية، والمنصات التقنية تفتقر للبنية التحتية — هرفي وحدها تجمع بين الاثنين</p>
+    </div>
+    <div class="reveal table-wrap">
+      <table class="comparison-table">
+        <thead><tr><th>المنصة</th><th>بنية تحتية</th><th>تقنية SaaS</th><th>تمويل B2B</th><th>AI تنبؤي</th><th>بيانات</th><th>امتياز سحابي</th></tr></thead>
+        <tbody>
+          <tr class="highlight">
+            <td style="font-weight:700;color:var(--gold)">⭐ Herfy OS</td>
+            <td style="color:#22c55e;font-weight:700">✓</td><td style="color:#22c55e;font-weight:700">✓</td><td style="color:#22c55e;font-weight:700">✓</td><td style="color:#22c55e;font-weight:700">✓</td><td style="color:#22c55e;font-weight:700">✓</td><td style="color:#22c55e;font-weight:700">✓</td>
+          </tr>
+          <tr><td style="font-weight:600">موردون تقليديون</td><td style="color:#f0d878">~</td><td style="color:#ef4444">✗</td><td style="color:#ef4444">✗</td><td style="color:#ef4444">✗</td><td style="color:#ef4444">✗</td><td style="color:#ef4444">✗</td></tr>
+          <tr><td style="font-weight:600">Cloud Kitchen Operators</td><td style="color:#ef4444">✗</td><td style="color:#22c55e">✓</td><td style="color:#ef4444">✗</td><td style="color:#f0d878">~</td><td style="color:#ef4444">✗</td><td style="color:#f0d878">~</td></tr>
+          <tr><td style="font-weight:600">منصات توصيل (Jahez)</td><td style="color:#ef4444">✗</td><td style="color:#22c55e">✓</td><td style="color:#ef4444">✗</td><td style="color:#ef4444">✗</td><td style="color:#f0d878">~</td><td style="color:#ef4444">✗</td></tr>
+          <tr><td style="font-weight:600">موردون عالميون (Sysco)</td><td style="color:#22c55e">✓</td><td style="color:#ef4444">✗</td><td style="color:#f0d878">~</td><td style="color:#ef4444">✗</td><td style="color:#f0d878">~</td><td style="color:#ef4444">✗</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reveal card" style="margin-top:20px;background:linear-gradient(90deg,rgba(212,175,55,.1),transparent);border-color:var(--gold-dark)">
+      <p style="font-size:16px;text-align:center;line-height:1.8"><span class="gold-text" style="font-weight:700">الحاجز التنافسي:</span> أي منافس جديد يحتاج 3-5 سنوات + 500M+ ريال. هرفي تمتلك كل ذلك <span class="gold-text" style="font-weight:700">اليوم</span>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ GTM ═══════════ -->
+<section class="section" id="gtm">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">08 — استراتيجية الدخول</span>
+      <h2 class="section-title">من الصفر إلى 100 مطعم في 6 أشهر</h2>
+      <p class="section-subtitle">خطة عملية مُحكمة تبدأ بالمطاعم السحابية الناشئة في الرياض</p>
+    </div>
+    <div class="grid-4" style="position:relative">
+      <div class="reveal card" style="transition-delay:.1s">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--bg)">M1</div>
+          <div><div style="font-size:11px;color:var(--muted)">الشهر 1-2</div><h4 style="font-size:15px">بناء المنصة MVP</h4></div>
+        </div>
+        <ul style="list-style:none;font-size:12px;color:var(--text2);line-height:2.2">
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> تطوير MVP لمنصة Herfy OS</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> 5 مطاعم تجريبية في الرياض</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> ربط المصنع الرئيسي بالمنصة</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> اختبار جودة التوريد</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px"><span style="color:var(--muted)">الهدف: </span><span class="gold-text" style="font-weight:700">5 مطاعم</span></div>
+      </div>
+      <div class="reveal card" style="transition-delay:.2s">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--bg)">M2</div>
+          <div><div style="font-size:11px;color:var(--muted)">الشهر 3-4</div><h4 style="font-size:15px">الإطلاق المحدود</h4></div>
+        </div>
+        <ul style="list-style:none;font-size:12px;color:var(--text2);line-height:2.2">
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> إطلاق نسخة تجارية — 30 مطعم</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> باقات Basic / Pro / Enterprise</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> تفعيل التوصيل اللوجستي</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> حملة تسويق رقمي مستهدفة</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px"><span style="color:var(--muted)">الهدف: </span><span class="gold-text" style="font-weight:700">30 مطعم</span></div>
+      </div>
+      <div class="reveal card" style="transition-delay:.3s">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--bg)">M3</div>
+          <div><div style="font-size:11px;color:var(--muted)">الشهر 5-6</div><h4 style="font-size:15px">التوسع الجغرافي</h4></div>
+        </div>
+        <ul style="list-style:none;font-size:12px;color:var(--text2);line-height:2.2">
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> التوسع لجدة والدمام</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> شراكة مع 3 Cloud Kitchen</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> إطلاق برنامج ولاء</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> معدل رضا 90%+ و NPS 50+</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px"><span style="color:var(--muted)">الهدف: </span><span class="gold-text" style="font-weight:700">100 مطعم</span></div>
+      </div>
+      <div class="reveal card" style="transition-delay:.4s">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--bg)">M4</div>
+          <div><div style="font-size:11px;color:var(--muted)">الشهر 7-12</div><h4 style="font-size:15px">القيادة السوقية</h4></div>
+        </div>
+        <ul style="list-style:none;font-size:12px;color:var(--text2);line-height:2.2">
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> جولة استثمارية Series A</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> 500+ مطعم في 5 مدن</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> Marketplace منتجات جاهزة</li>
+          <li style="display:flex;align-items:center;gap:6px"><span style="color:#22c55e">✓</span> دراسة التوسع الإقليمي</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px"><span style="color:var(--muted)">الهدف: </span><span class="gold-text" style="font-weight:700">500+ مطعم</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ FINANCIALS ═══════════ -->
+<section class="section" id="financials" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">09 — التوقعات المالية</span>
+      <h2 class="section-title">مسار إيرادي واضح</h2>
+      <p class="section-subtitle">نقطة التعادل في الشهر 14 مع هامش ربح يتصاعد بشكل حاد من السنة الثانية</p>
+    </div>
+    <div class="grid-4">
+      <div class="reveal card" style="text-align:center;transition-delay:.1s"><div class="stat-num gold-text" style="font-size:36px">8.2M ريال</div><div class="stat-label">إيرادات السنة الأولى</div></div>
+      <div class="reveal card" style="text-align:center;transition-delay:.2s"><div class="stat-num gold-text" style="font-size:36px">32M ريال</div><div class="stat-label">إيرادات السنة الثانية</div></div>
+      <div class="reveal card" style="text-align:center;transition-delay:.3s"><div class="stat-num gold-text" style="font-size:36px">78M ريال</div><div class="stat-label">إيرادات السنة الثالثة</div></div>
+      <div class="reveal card" style="text-align:center;transition-delay:.4s"><div class="stat-num gold-text" style="font-size:36px">14 شهر</div><div class="stat-label">نقطة التعادل</div></div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="reveal card" style="transition-delay:.1s">
+        <h3 class="gold-text" style="font-size:17px;margin-bottom:20px">تكاليف السنة الأولى (ريال)</h3>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">تطوير المنصة التقنية</span><span style="font-weight:700">2.5M</span></div><div class="progress-bar"><div class="progress-fill" style="width:31%;background:linear-gradient(90deg,var(--gold),var(--gold-dark))"></div></div></div>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">فريق التشغيل والمبيعات</span><span style="font-weight:700">2.0M</span></div><div class="progress-bar"><div class="progress-fill" style="width:25%;background:linear-gradient(90deg,var(--gold),var(--gold-dark))"></div></div></div>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">تسويق واستحواذ عملاء</span><span style="font-weight:700">1.2M</span></div><div class="progress-bar"><div class="progress-fill" style="width:15%;background:linear-gradient(90deg,var(--gold),var(--gold-dark))"></div></div></div>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">تحسينات البنية التحتية</span><span style="font-weight:700">1.5M</span></div><div class="progress-bar"><div class="progress-fill" style="width:19%;background:linear-gradient(90deg,var(--gold),var(--gold-dark))"></div></div></div>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">تشغيل وإداري</span><span style="font-weight:700">0.8M</span></div><div class="progress-bar"><div class="progress-fill" style="width:10%;background:linear-gradient(90deg,var(--gold),var(--gold-dark))"></div></div></div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;display:flex;justify-content:space-between;font-weight:700"><span>الإجمالي</span><span class="gold-text">8.0M ريال</span></div>
+      </div>
+      <div class="reveal card" style="transition-delay:.2s">
+        <h3 class="gold-text" style="font-size:17px;margin-bottom:20px">إيرادات السنة الأولى (ريال)</h3>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">اشتراكات SaaS</span><span style="font-weight:700">2.52M</span></div><div class="progress-bar"><div class="progress-fill" style="width:31%;background:linear-gradient(90deg,#22c55e,#16a34a)"></div></div></div>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">توريد المكونات</span><span style="font-weight:700">5.0M</span></div><div class="progress-bar"><div class="progress-fill" style="width:61%;background:linear-gradient(90deg,#22c55e,#16a34a)"></div></div></div>
+        <div class="progress-row"><div class="label"><span style="color:var(--text2)">التوصيل اللوجستي</span><span style="font-weight:700">0.68M</span></div><div class="progress-bar"><div class="progress-fill" style="width:8%;background:linear-gradient(90deg,#22c55e,#16a34a)"></div></div></div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;display:flex;justify-content:space-between;font-weight:700"><span>الإجمالي</span><span style="color:#22c55e">8.2M ريال</span></div>
+        <div style="text-align:center;margin-top:10px;font-size:13px"><span style="color:var(--muted)">صافي الربح: </span><span style="color:#22c55e;font-weight:700">+200K ريال (تعادل إيجابي)</span></div>
+      </div>
+    </div>
+    <div class="reveal card" style="margin-top:20px;transition-delay:.3s">
+      <h3 style="text-align:center;margin-bottom:20px" class="gold-text">توقعات النمو 3 سنوات</h3>
+      <div style="display:flex;align-items:flex-end;justify-content:center;gap:40px;height:220px;padding:0 20px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;max-width:160px">
+          <div style="font-size:13px;font-weight:700;color:var(--gold)">8.2M</div>
+          <div style="width:100%;display:flex;flex-direction:column;gap:3px;height:160px;justify-content:flex-end">
+            <div style="background:linear-gradient(180deg,var(--gold),var(--gold-dark));border-radius:8px 8px 0 0;height:5%;transition:height 1s"></div>
+            <div style="background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:0 0 8px 8px;height:1%}"></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">السنة 1</div>
+          <div style="font-size:11px;color:#22c55e">ربح: 0.2M</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;max-width:160px">
+          <div style="font-size:13px;font-weight:700;color:var(--gold)">32M</div>
+          <div style="width:100%;display:flex;flex-direction:column;gap:3px;height:160px;justify-content:flex-end">
+            <div style="background:linear-gradient(180deg,var(--gold),var(--gold-dark));border-radius:8px 8px 0 0;height:41%;transition:height 1s"></div>
+            <div style="background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:0 0 8px 8px;height:20%}"></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">السنة 2</div>
+          <div style="font-size:11px;color:#22c55e">ربح: 6.4M</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;max-width:160px">
+          <div style="font-size:13px;font-weight:700;color:var(--gold)">78M</div>
+          <div style="width:100%;display:flex;flex-direction:column;gap:3px;height:160px;justify-content:flex-end">
+            <div style="background:linear-gradient(180deg,var(--gold),var(--gold-dark));border-radius:8px 8px 0 0;height:100%;transition:height 1s"></div>
+            <div style="background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:0 0 8px 8px;height:60%}"></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">السنة 3</div>
+          <div style="font-size:11px;color:#22c55e">ربح: 23.4M</div>
+        </div>
+      </div>
+      <div class="bar-legend">
+        <span><span class="dot" style="background:linear-gradient(180deg,var(--gold),var(--gold-dark))"></span> الإيرادات</span>
+        <span><span class="dot" style="background:linear-gradient(180deg,#22c55e,#16a34a)"></span> صافي الربح</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="section" id="cta" style="position:relative;overflow:hidden">
+  <div class="orb orb-1" style="opacity:.04"></div>
+  <div class="orb orb-2" style="opacity:.04"></div>
+  <div class="container" style="position:relative;z-index:10">
+    <div class="reveal text-center">
+      <span class="gold-text" style="font-size:13px;font-weight:700;display:block;margin-bottom:8px">10 — طوق النجاة المالي</span>
+      <h2 class="section-title" style="text-align:center">لنبيع طوق نجاة — لا تطبيقاً</h2>
+      <p class="section-subtitle" style="text-align:center;margin:0 auto 40px">تحويل استراتيجي لشركة قائمة بأصول حقيقية وتاريخ موثوق وفرصة سوقية ضخمة</p>
+    </div>
+    <div class="grid-3" style="margin-bottom:32px">
+      <div class="reveal card" style="text-align:center;transition-delay:.1s"><div style="font-size:40px;margin-bottom:12px">🏭</div><h3 style="font-size:16px;margin-bottom:8px">أصول قائمة</h3><p style="font-size:13px;color:var(--text2)">مصانع ومخابز وشبكة توزيع منذ 40 عاماً</p></div>
+      <div class="reveal card" style="text-align:center;transition-delay:.2s"><div style="font-size:40px;margin-bottom:12px">🎯</div><h3 style="font-size:16px;margin-bottom:8px">سوق جاهز</h3><p style="font-size:13px;color:var(--text2)">3,500+ مطعم سحابي ينتظر مورداً تقنياً</p></div>
+      <div class="reveal card" style="text-align:center;transition-delay:.3s"><div style="font-size:40px;margin-bottom:12px">📈</div><h3 style="font-size:16px;margin-bottom:8px">عائد استثماري عالي</h3><p style="font-size:13px;color:var(--text2)">نقطة تعادل 14 شهر — عائد 10× في 3 سنوات</p></div>
+    </div>
+    <div class="reveal cta-box">
+      <p style="font-size:18px;color:var(--text2);max-width:700px;margin:0 auto 28px;line-height:1.8">نحن لا نعرض "فكرة تطبيق" — نعرض <span class="gold-text" style="font-weight:700">إنقاذ مالي استراتيجي</span> يُحوّل أصول هرفي المتعثرة إلى منصة إيرادية متكررة. البنية التحتية موجودة، السوق جاهز، والمنافسة غائبة.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px">
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)"><span style="color:#22c55e">✓</span> دراسة جدوى تفصيلية</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)"><span style="color:#22c55e">✓</span> نموذج العمل التجاري</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)"><span style="color:#22c55e">✓</span> مخططات المنصة التقنية</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)"><span style="color:#22c55e">✓</span> استراتيجية الدخول للسوق</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)"><span style="color:#22c55e">✓</span> نماذج مالية 3 سنوات</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)"><span style="color:#22c55e">✓</span> خطة تنفيذ 12 شهراً</span>
+      </div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="#" class="btn-gold">📞 تواصل لمناقشة التحويل الاستراتيجي</a>
+      </div>
+    </div>
+    <div class="reveal footer" style="margin-top:48px">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px">
+        <div style="width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))"></div>
+        <div style="font-size:24px">🍔</div>
+        <div style="width:40px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      </div>
+      <p>Herfy OS — Strategic Intelligence © 2025</p>
+      <p style="font-size:11px;margin-top:8px">هذا العرض للأغراض التخطيطية — الأرقام استنادية وتخضع للتحقق الميداني</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+  // Active link
+  const sections=document.querySelectorAll('section[id]');
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)current=s.id});
+  document.querySelectorAll('nav .links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+  });
+});
+
+// Reveal on scroll
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Set default date
+try{document.getElementById('ai-date').valueAsDate=new Date()}catch(e){}
+</script>
+</body>
+</html>
